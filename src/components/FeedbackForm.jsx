@@ -4,6 +4,8 @@ export default function FeedbackForm({
   reason,
   handleChange,
   handleSubmit,
+  disabled,
+  submitting,
 }) {
   return (
     <form onSubmit={handleSubmit} className="feedback-form">
@@ -14,14 +16,15 @@ export default function FeedbackForm({
         id="reason"
         value={reason}
         onChange={(event) => handleChange(event.target.value)}
+        disabled={submitting}
         required
         maxLength={500}
         placeholder="Its design, evolutions, memories from the games…"
       />
       <div className="form-bottom">
         <small>{reason.length}/500 characters</small>
-        <button className="primary" disabled={!reason.trim()}>
-          Submit feedback
+        <button className="primary" disabled={disabled || !reason.trim()}>
+          {submitting ? "Submitting…" : "Submit feedback"}
         </button>
       </div>
     </form>
