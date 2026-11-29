@@ -86,10 +86,15 @@ header {
 .ball {
     width: 30px;
     height: 30px;
-    border: 3px solid var(--text);
+    border: 3px solid #22243d;
     border-radius: 50%;
-    background: linear-gradient(#e33550 0 43%, var(--text) 43% 57%, white 57%);
-    position: relative
+    background: linear-gradient(
+        #e33550 0 43%,
+        #22243d 43% 57%,
+        #ffffff 57%
+    );
+    position: relative;
+    flex-shrink: 0;
 }
 
 .ball:after {
@@ -97,12 +102,16 @@ header {
     position: absolute;
     width: 9px;
     height: 9px;
-    border: 2px solid var(--text);
+    border: 2px solid #22243d;
     border-radius: 50%;
-    background: white;
+    background: #ffffff;
     left: 50%;
     top: 50%;
-    transform: translate(-50%, -50%)
+    transform: translate(-50%, -50%);
+}
+
+:root[data-theme=dark] .ball {
+    box-shadow: 0 0 0 1.5px #b0b6cb;
 }
 
 nav {
